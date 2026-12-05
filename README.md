@@ -49,6 +49,30 @@ Use a clean, unpatched Japanese copy (v1.0) and don't combine this patch with an
 
 To uninstall, delete the `0004000000071D00` folder.
 
+## Known issue: cutscenes freeze a real 3DS in v0.9.5 (#5, #6, #7)
+
+On a real console the top screen goes black and the game hangs at the end of a cutscene.
+Emulators are not affected.
+
+Thirteen of the twenty movies lost one video frame when they were re-encoded, which leaves an odd
+stored-frame count. The movies are 3D interleaved (layout 0, left eye first), so stored frames must
+come in left/right pairs; an odd count leaves the final pair incomplete and the player hangs.
+
+**Quick workaround.** Delete the movies from the patch, keeping `Movie.g1t`:
+
+```
+SD:/luma/titles/0004000000071D00/romfs/Movie/*.moflex
+```
+
+LayeredFS only redirects files that are present, so the game falls back to its own videos. The
+cutscenes play in Japanese without subtitles, nothing freezes, and the rest of the translation is
+unaffected.
+
+**Proper fix.** `tools/fix-cutscene-freeze.ps1` rebuilds the thirteen affected movies against the
+untouched Japanese ones, restoring the original frame count and audio cadence while keeping the
+burned-in English subtitles. Verified on a real 3DS with Luma3DS: all twenty cutscenes play to the
+end.
+
 ## What's new in v0.9.5 beta
 - Cutscene videos now have English subtitles, plus translated opening logo, narration boxes and ending credits
 - Voiced real-time 3D scenes (no text box in the original) show an English transcript on the bottom screen
