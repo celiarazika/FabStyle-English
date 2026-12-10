@@ -5,6 +5,12 @@ A fan English translation patch for **FabStyle**, the Japan-only Nintendo 3DS fa
 
 **[Download the latest release](../../releases/latest)** · Project page: https://no-check9467.github.io/FabStyle-English/
 
+> **Playing on a real 3DS? Download the fixed v0.9.5 beta build here:**
+> Official `v0.9.5-beta` freezes real 3DS consoles at the end of 13 cutscenes (#5, #6, #7) because those videos lost one frame during re-encoding, breaking the 3D left/right frame pairing.
+>
+> **[Download the ready-to-play 3DS-fixed release (`v0.9.5-beta-3ds-fix`)](https://github.com/celiarazika/FabStyle-English/releases/tag/v0.9.5-beta-3ds-fix)** — all 20 cutscenes play to the end on real 3DS hardware with English subtitles intact (no PC script or dump needed). Delete any previous `SD:/luma/titles/0004000000071D00/` folder before installing.
+> *(Community fix based on No-Check9467's v0.9.5 beta translation and subtitles, redistributed with permission. Requires your own clean Japanese v1.0 copy of the game.)*
+
 <img src="images/dialogue.png" width="280" alt="Story dialogue"> <img src="images/glossary.png" width="280" alt="Phone glossary, A-Z"> <img src="images/romance.png" width="280" alt="Profiles and relationships">
 
 ## Translated
@@ -48,6 +54,22 @@ so you get `.../mods/0004000000071D00/romfs`. Keep the folder name exact, then f
 Use a clean, unpatched Japanese copy (v1.0) and don't combine this patch with another translation.
 
 To uninstall, delete the `0004000000071D00` folder.
+
+## Known issue: cutscenes freeze a real 3DS in v0.9.5 (#5, #6, #7)
+
+On a real console the top screen goes black and the game hangs at the end of 13 of the 20 cutscenes.
+Emulators are not affected.
+
+Thirteen movies lost one video frame when they were re-encoded, leaving an odd stored-frame count.
+The movies are 3D interleaved (`layout 0`, left eye first), so stored frames must come in left/right
+pairs; an odd count leaves the final pair incomplete and the hardware player hangs.
+
+- **Ready-to-play fix (no tools needed):** download [`v0.9.5-beta-3ds-fix`](https://github.com/celiarazika/FabStyle-English/releases/tag/v0.9.5-beta-3ds-fix)
+  (delete any existing `SD:/luma/titles/0004000000071D00/` folder first, then install as usual).
+- **Quick workaround (no English cutscene subtitles):** delete `SD:/luma/titles/0004000000071D00/romfs/Movie/*.moflex`
+  (keep `Movie.g1t`). LayeredFS falls back to the game's original Japanese videos; the rest of the translation stays in English.
+- **Rebuild script:** [`tools/fix-cutscene-freeze.ps1`](tools/fix-cutscene-freeze.ps1) rebuilds the 13 affected movies against the untouched
+  Japanese originals, restoring the exact frame count and PCM audio while keeping the burned-in English subtitles. Verified on a real 3DS with Luma3DS.
 
 ## What's new in v0.9.5 beta
 - Cutscene videos now have English subtitles, plus translated opening logo, narration boxes and ending credits
