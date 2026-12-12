@@ -3,10 +3,6 @@
 A fan English translation patch for **FabStyle**, the Japan-only Nintendo 3DS fashion-shop game
 (title ID `0004000000071D00`). Works on Citra / Azahar and on real 3DS consoles with Luma3DS.
 
-**[Download the latest release](../../releases/latest)** · Project page: https://no-check9467.github.io/FabStyle-English/
-
-<img src="images/dialogue.png" width="280" alt="Story dialogue"> <img src="images/glossary.png" width="280" alt="Phone glossary, A-Z"> <img src="images/romance.png" width="280" alt="Profiles and relationships">
-
 ## Translated
 - All story dialogue, menus and messages
 - Items, characters, shops, brands, salon options and mails
